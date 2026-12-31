@@ -1,0 +1,218 @@
+/* =====================================================================
+   ANIMASI BACKGROUND — EDGE ONLY (Hanya Pinggir Kiri & Kanan)
+   Area tengah konten tetap 100% bersih dari ikon dekoratif.
+   Seluruh lapisan memakai pointer-events: none dan opacity 8–18%.
+   ===================================================================== */
+.eco-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Rel dekoratif kiri & kanan: lebarnya dibatasi strictly di luar kolom konten utama */
+.eco-edge-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: max(0px, calc((100vw - var(--max-w)) / 2 - 12px));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.eco-edge-rail--left {
+  left: 0;
+}
+
+.eco-edge-rail--right {
+  right: 0;
+}
+
+/* Saat layar laptop kecil/tablet landscape (900–1260px), rel mengikuti margin 38px */
+@media (min-width: 900px) and (max-width: 1260px) {
+  .eco-edge-rail {
+    width: 34px;
+  }
+}
+
+/* Pada layar tablet potret & smartphone ruang sempit, sembunyikan ikon agar bersih */
+@media (max-width: 899px) {
+  .eco-edge-rail {
+    display: none;
+  }
+}
+
+/* Ikon kecil (14–25 px) dengan opacity rendah (8–18%) */
+.eco-edge-icon {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--size, 20px);
+  height: var(--size, 20px);
+  margin-left: calc(var(--size, 20px) * -0.5);
+  opacity: var(--op, 0.13);
+  color: rgba(32, 166, 106, 0.9);
+  will-change: transform;
+  transform-origin: center;
+}
+
+.eco-edge-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Variasi warna soft green, mint green, dan emerald transparan */
+.eco-edge-icon--soft {
+  color: rgba(20, 92, 59, 0.85);
+}
+
+.eco-edge-icon--mint {
+  color: rgba(82, 184, 134, 0.9);
+}
+
+.eco-edge-icon--emerald {
+  color: rgba(32, 166, 106, 0.9);
+}
+
+html[data-theme="dark"] .eco-edge-icon--soft {
+  color: rgba(185, 235, 208, 0.9);
+}
+
+html[data-theme="dark"] .eco-edge-icon--mint {
+  color: rgba(126, 234, 180, 0.9);
+}
+
+html[data-theme="dark"] .eco-edge-icon--emerald {
+  color: rgba(32, 166, 106, 0.95);
+}
+
+/* Gerakan floating perlahan naik-turun & rotasi ringan natural */
+.anim-edge-float {
+  animation: edgeFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.anim-edge-sway {
+  animation: edgeFloatSway var(--dur, 14s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.anim-edge-spin {
+  animation: edgeFloatSpin var(--dur, 24s) linear var(--delay, 0s) infinite;
+}
+
+/* Aura sangat lembut hanya di sudut luar layar */
+.eco-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.eco-aura--1 {
+  width: 360px;
+  height: 360px;
+  top: -120px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(32, 166, 106, 0.28), transparent 72%);
+  animation: auraDriftA 20s ease-in-out infinite;
+}
+
+.eco-aura--2 {
+  width: 340px;
+  height: 340px;
+  bottom: -60px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(185, 235, 208, 0.45), transparent 72%);
+  animation: auraDriftB 24s ease-in-out infinite;
+}
+
+html[data-theme="dark"] .eco-aura--2 {
+  background: radial-gradient(circle, rgba(32, 166, 106, 0.18), transparent 72%);
+}
+
+@keyframes edgeFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -14px, 0); }
+}
+
+@keyframes edgeFloatSway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  50% { transform: translate3d(0, -16px, 0) rotate(7deg); }
+}
+
+@keyframes edgeFloatSpin {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(360deg); }
+}
+
+@keyframes auraDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-18px, 20px, 0); }
+}
+
+@keyframes auraDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, -18px, 0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(32, 166, 106, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(32, 166, 106, 0); }
+}
+
+/* =====================================================================
+   SCROLL REVEAL (Muncul halus saat halaman digulir)
+   ===================================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Pada laptop kecil sembunyikan ikon ekstra agar rel 34px tetap rapi */
+@media (max-width: 1260px) {
+  .eco-edge-wide-only {
+    display: none;
+  }
+
+  .eco-edge-icon {
+    left: 50% !important;
+    width: 16px !important;
+    height: 16px !important;
+    margin-left: -8px !important;
+  }
+}
+
+/* Hormati preferensi pengurangan animasi pengguna */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
